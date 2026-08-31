@@ -12,6 +12,47 @@
 <meta property="og:description" content="Every deal you're missing is public. Ollie reads it all: matched tenders, fit scores, cited answers and first drafts, every morning.">
 <meta property="og:image" content="https://oemmart.com/images/screenshot-202025-08-27-20at-2011.48.41-e2-80-afam-p-1080.png">
 <meta name="twitter:card" content="summary_large_image">
+
+<!-- 全站唯一的「OEMMart 是谁」的机读定义。
+     人看不见；搜索引擎靠它把公司名、logo、电话、官方社媒对上号，而不是从页面上猜。
+     Google 文档明确说这些字段会影响搜索结果里显示哪个 logo、以及 knowledge panel。
+     它不是排名因素，别指望它带流量。
+
+     #organization 这个 @id 是锚点：每篇博客文章的 publisher 都指回这里，
+     这样所有文章挂在同一个公司实体上，而不是各写一份各猜一次。
+     改动这里之前先看 blog/_template.html 里的 publisher 引用。 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://oemmart.com/#organization",
+      "name": "OEMMart Inc.",
+      "alternateName": "OEMMart",
+      "url": "https://oemmart.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://oemmart.com/images/oemmart-20logo-20no-20inc.png"
+      },
+      "email": "hello@oemmart.com",
+      "telephone": "+1-925-770-4587",
+      "sameAs": [
+        "https://www.linkedin.com/company/oemmart"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://oemmart.com/#website",
+      "url": "https://oemmart.com/",
+      "name": "OEMMart",
+      "publisher": { "@id": "https://oemmart.com/#organization" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
 <link href="images/oemmart.ico" rel="shortcut icon">
 <link href="images/oemmart.ico" rel="apple-touch-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
