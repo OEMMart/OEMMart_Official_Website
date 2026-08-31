@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page not found | OEMMart</title>
+<link href="/images/oemmart.ico" rel="shortcut icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/landing.css?v=51">
+<link rel="stylesheet" href="/css/blog.css?v=1">
+<style>
+  /* 整页只有这一屏，深色场，居中。用的仍是 .bmast 的材质。 */
+  body{min-height:100dvh;display:flex;flex-direction:column}
+  .nf{flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+  .nf .bin{padding:120px 40px}
+  .nf .code{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.22em;color:var(--accent-dark)}
+  .nf h1{margin:18px auto 0;font-size:clamp(34px,5vw,60px);font-weight:900;letter-spacing:-.04em;line-height:1.04;max-width:16ch}
+  .nf p{margin:22px auto 34px;font-size:17.5px;line-height:1.7;color:var(--on-dark-2);max-width:44ch}
+  .nf .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .nf .btn.ghost{background:rgba(255,255,255,.07);color:var(--on-dark-1);border:1px solid rgba(255,255,255,.15)}
+  .nf .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .nf .btn.ghost .ic{background:rgba(255,255,255,.12)}
+</style>
+</head>
+
+<!--
+  这个文件只是"备好"。真正生效需要服务器把 404 指向它，例如 nginx:
+      error_page 404 /404.html;
+  以及把兜底规则收窄到真实存在的路由 —— 那部分不在本仓库的职责里，
+  由负责上线的同事配置。文件先在这儿，配置好当天就能用。
+-->
+<!-- 不加 .lit：整页是 graphite 深场，导航要用首页 hero 那套深玻璃胶囊 + 反白 logo -->
+<body>
+
+<nav class="nav">
+  <a href="/"><img class="logoimg" src="/images/oemmart-20logo-20no-20inc.png" alt="OEMMart"></a>
+  <div class="links"><a href="/#product">Product</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+  <a class="btn red" href="/#contact"><span>Book a demo</span><span class="ic">→</span></a>
+</nav>
+
+<section class="bmast nf">
+  <div class="bin">
+    <div class="code">ERROR 404</div>
+    <h1>This page is not here.</h1>
+    <p>The link may be out of date, or the address mistyped. Everything else is still where you left it.</p>
+    <div class="acts">
+      <a class="btn red" href="/"><span>Back to home</span><span class="ic">→</span></a>
+      <a class="btn ghost" href="/blog/"><span>Read the blog</span><span class="ic">→</span></a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

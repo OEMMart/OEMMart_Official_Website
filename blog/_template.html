@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- 这是模板，不是文章。复制成 /blog/<slug>.html 后：
+     1. 删掉下面这行 robots
+     2. 把所有 【】 标记的位置换成真内容
+     3. 把这篇加进 /sitemap.xml 和 /blog/index.html 的列表 -->
+<meta name="robots" content="noindex, nofollow">
+
+<title>【文章标题】 | OEMMart</title>
+<meta name="description" content="【摘要，150–160 字符。搜索结果里显示的就是这段，写给人看，不是堆关键词。】">
+<link rel="canonical" href="https://oemmart.com/blog/【slug】.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://oemmart.com/blog/【slug】.html">
+<meta property="og:title" content="【文章标题】">
+<meta property="og:description" content="【摘要，同上】">
+<meta property="og:image" content="https://oemmart.com/images/【封面图，1200x630 最佳】">
+<meta property="article:published_time" content="【2026-09-01】">
+<meta property="article:author" content="【作者姓名】">
+<meta name="twitter:card" content="summary_large_image">
+
+<link href="/images/oemmart.ico" rel="shortcut icon">
+<link href="/images/oemmart.ico" rel="apple-touch-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/landing.css?v=51">
+<link rel="stylesheet" href="/css/blog.css?v=1">
+
+<!-- 结构化数据：决定搜索结果里能不能带出作者、日期、封面图。每篇都要填。 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "【文章标题】",
+  "description": "【摘要】",
+  "image": "https://oemmart.com/images/【封面图】",
+  "datePublished": "【2026-09-01】",
+  "dateModified": "【2026-09-01】",
+  "author": { "@type": "Person", "name": "【作者姓名】" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "OEMMart",
+    "logo": { "@type": "ImageObject", "url": "https://oemmart.com/images/oemmart-20logo-20no-20inc.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://oemmart.com/blog/【slug】.html" }
+}
+</script>
+
+<script>
+  function initApollo() {
+    var n = Math.random().toString(36).substring(7),
+      o = document.createElement("script");
+    (o.src = "https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=" + n),
+      (o.async = !0), (o.defer = !0),
+      (o.onload = function () {
+        window.trackingFunctions.onLoad({ appId: "682f281424e6360015a48cfa" });
+      }),
+      document.head.appendChild(o);
+  }
+  initApollo();
+</script>
+<script src="https://datadoors.aws53.cloud/p/a2852d61-0844-4c0b-9b02-4a7fcfb1888c.js" async></script>
+</head>
+
+<body class="lit">
+
+<nav class="nav">
+  <a href="/"><img class="logoimg" src="/images/oemmart-20logo-20no-20inc.png" alt="OEMMart"></a>
+  <div class="links"><a href="/#product">Product</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+  <a class="btn red" href="/#contact"><span>Book a demo</span><span class="ic">→</span></a>
+  <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Menu"><span class="bars"><i></i><i></i><i></i></span></button>
+</nav>
+<div class="navmenu" id="navmenu"><a href="/#product">Product</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+
+<!-- ============ 文章刊头 ============ -->
+<header class="bmast art">
+  <div class="bin">
+    <a class="bcrumb" href="/blog/"><span class="ar">←</span><span>Blog</span></a>
+    <div class="bmeta" style="color:var(--on-dark-3);margin-bottom:20px">
+      <span class="bchip">【分类】</span>
+      <time datetime="【2026-09-01】">【September 1, 2026】</time>
+      <span class="dot"></span>
+      <span>【6】 min read</span>
+    </div>
+    <h1>【文章标题】</h1>
+  </div>
+</header>
+
+<!-- ============ 正文 ============ -->
+<main class="bbody">
+  <article class="post">
+
+    <p class="lead">【导语。一到两句，回答"为什么现在读这篇"。它比正文大一号，是标题之后第二个被看到的东西。】</p>
+
+    <div class="prose">
+
+      <!-- ↓↓↓ 下面是排版样例，写文章时整块替换。每种元素都在这儿了，照着用。 ↓↓↓ -->
+
+      <p>正文段落。这套排版的可读宽度锁在 760px，正文 17.5px / 行高 1.78 —— 长文阅读的舒适区间，
+        和首页那套 clamp 大标题是同一个字体家族，但节奏完全不同：首页是让人一眼被抓住，这里是让人读得下去。</p>
+
+      <p>行内可以有 <a href="/#product">链接</a>、<strong>加粗</strong>，以及 <code>行内代码</code>。
+        链接用品牌红加细下划线，hover 时下划线加深 —— 不靠变色，靠对比度。</p>
+
+      <h2>二级标题</h2>
+
+      <p>二级标题上方留 56px，下方只留 14px —— 间距靠得近的归为一组，这是把结构做进空白里，
+        而不是靠线和框把内容切开。</p>
+
+      <ul>
+        <li>列表项。项与项之间 9px，不至于散架。</li>
+        <li>项目符号是 sand-8，比正文淡，不抢视线。</li>
+        <li>需要有序列表就换成 <code>&lt;ol&gt;</code>，样式已经配好。</li>
+      </ul>
+
+      <h3>三级标题</h3>
+
+      <p>三级标题只在二级标题下面还要再分层时才用。两级足够绝大多数文章，
+        分到四级说明这篇该拆成两篇。</p>
+
+      <blockquote>
+        <p>引用用沉槽表达 —— 内阴影把这块压进纸面，而不是在左边立一根色条。
+          整站的层次都靠光影和下沉，不靠颜色套娃。</p>
+        <cite>—— 出处或说话的人</cite>
+      </blockquote>
+
+      <figure>
+        <img src="/images/ai-table.png" alt="【描述这张图里有什么，给读不到图的人看】">
+        <figcaption>图注。用 mono 字体，比正文小，和正文明确区分。alt 要写实，不要重复图注。</figcaption>
+      </figure>
+
+      <h2>代码块</h2>
+
+      <pre><code>curl -s https://oemmart.com/sitemap.xml | head -20</code></pre>
+
+      <hr>
+
+      <p>分隔线是一根 sand-5 发丝线，用在话题真正转折的地方。一篇文章里出现两次以上，
+        通常说明章节结构没理清。</p>
+
+      <!-- ↑↑↑ 排版样例到此为止 ↑↑↑ -->
+
+    </div>
+  </article>
+
+  <!-- ============ 文末 ============ -->
+  <div class="postend">
+    <div class="rule"></div>
+    <div class="row">
+      <a class="back" href="/blog/"><span class="ar">←</span><span>All posts</span></a>
+      <a class="btn red" href="/#contact"><span>Book a demo</span><span class="ic">→</span></a>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 页尾 ============ -->
+<footer class="site-footer">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <img class="sf-logo" src="/images/oemmart-20logo-20no-20inc.png" alt="OEMMart">
+      <p>AI demand intelligence for OEMs and B2B suppliers. Find the deals, score your fit, draft the response, see where your market is heading.</p>
+    </div>
+    <nav class="sf-col">
+      <div class="sf-h">Explore</div>
+      <a href="/#product">Product</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Book a demo</a>
+    </nav>
+    <div class="sf-col">
+      <div class="sf-h">Contact</div>
+      <a href="mailto:hello@oemmart.com">hello@oemmart.com</a>
+      <a href="tel:+19257704587">+1 (925) 770-4587</a>
+    </div>
+    <div class="sf-col">
+      <div class="sf-h">Follow</div>
+      <div class="sf-social">
+        <a class="sf-ic" href="https://www.linkedin.com/company/oemmart" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+        </a>
+        <a class="sf-ic" href="#" aria-label="X (coming soon)">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+      <span class="sf-muted">More channels soon</span>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 OEMMart Inc. All rights reserved.</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script src="/js/blog.js?v=1"></script>
+</body>
+</html>
