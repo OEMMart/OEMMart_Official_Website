@@ -1,0 +1,10 @@
+{
+  "site_url": "https://oemmart.com",
+  "pages": [
+    {"path": "/", "file": "index.html", "lastmod": "2026-10-29", "kind": "home"},
+    {"path": "/blog/", "file": "blog/index.html", "lastmod": "2026-10-29", "kind": "collection"},
+    {"path": "/blog/rfi-rfq-rfp.html", "file": "blog/rfi-rfq-rfp.html", "lastmod": "2026-10-29", "kind": "article"},
+    {"path": "/glossary/", "file": "glossary/index.html", "lastmod": "2026-10-29", "kind": "glossary"}
+  ],
+  "excluded": ["blog/_template.html", "404.html"]
+}

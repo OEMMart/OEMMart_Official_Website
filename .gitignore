@@ -1,1 +1,4 @@
 _qa-theatre.html
+_site/
+__pycache__/
+*.pyc

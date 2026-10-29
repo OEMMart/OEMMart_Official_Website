@@ -11,7 +11,7 @@
   background:radial-gradient(120% 90% at 50% -20%,rgba(244,97,79,.16),transparent 62%)}
 .bmast .bin{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:168px 40px 96px}
 /* 文章页：刊头收窄到与正文同一条测量线，标题才落在它引导的段落正上方 */
-.bmast.art .bin{max-width:760px}
+.bmast.art .bin{max-width:880px}
 .bmast .kick{color:var(--accent-dark)}
 .bmast h1{font-size:clamp(38px,5.2vw,68px);font-weight:900;letter-spacing:-.04em;line-height:1.02;max-width:18ch}
 .bmast .lede{margin-top:24px;font-size:18px;line-height:1.7;color:var(--on-dark-2);max-width:56ch}
@@ -58,7 +58,7 @@
    这样 .more 才能沉到卡底 —— 同一行里摘要长短不一时，"Read" 仍横向对齐 */
 .bcard > a{display:flex;flex-direction:column;flex:1}
 .bcard .more{margin-top:auto;padding-top:22px;display:inline-flex;align-items:center;gap:8px;
-  align-self:flex-start;font-size:14.5px;font-weight:600;color:var(--red)}
+  align-self:flex-start;font-size:14.5px;font-weight:600;color:var(--red-deep)}
 .bcard .more .ar{transition:transform .4s var(--spring)}
 .bcard:hover .more .ar{transform:translateX(3px)}
 
@@ -69,7 +69,7 @@
 .bempty p{margin-top:10px;font-size:15px;line-height:1.65;color:var(--muted);max-width:46ch;margin-left:auto;margin-right:auto}
 
 /* ===== 文章正文 ===== */
-.post{max-width:760px;margin:0 auto;padding:0 40px}
+.post{max-width:880px;margin:0 auto;padding:0 40px}
 .post .lead{font-size:20px;line-height:1.65;color:var(--sand-11);margin-bottom:38px}
 
 .prose{font-size:17.5px;line-height:1.78;color:var(--sand-12)}
@@ -77,7 +77,7 @@
 .prose h2{margin-top:56px;font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.22}
 .prose h3{margin-top:42px;font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
 .prose h2 + *,.prose h3 + *{margin-top:14px}
-.prose a{color:var(--red);text-decoration:underline;text-underline-offset:3px;
+.prose a{color:var(--red-deep);text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:1px;text-decoration-color:rgba(var(--red-rgb),.38);transition:text-decoration-color .3s}
 .prose a:hover{text-decoration-color:var(--red)}
 .prose strong{font-weight:700}
@@ -107,7 +107,7 @@
 .prose hr{border:0;height:1px;background:var(--sand-5);margin-top:48px}
 
 /* 文末：回列表 + 约谈 */
-.postend{max-width:760px;margin:72px auto 0;padding:0 40px}
+.postend{max-width:880px;margin:72px auto 0;padding:0 40px}
 .postend .rule{height:1px;background:var(--sand-5);margin-bottom:38px}
 .postend .row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .postend .back{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--muted);transition:color .3s}
@@ -116,10 +116,50 @@
 .postend .back:hover .ar{transform:translateX(-3px)}
 
 /* ===== 进场 ===== */
+.bbody .rv{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion: no-preference){
-  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--spring),transform .7s var(--spring)}
-  .rv.vis{opacity:1;transform:none}
+  .b-reveal .bbody .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--spring),transform .7s var(--spring)}
+  .b-reveal .bbody .rv.vis{opacity:1;transform:none}
 }
+
+/* Resource pages work as ordinary HTML, including without JavaScript. */
+.skip-link{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 18px;background:var(--sand-1);color:var(--ink);border-radius:var(--r-sm)}
+.skip-link:focus{top:16px}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red-deep);outline-offset:5px}
+.bmast.art .bmeta{color:var(--on-dark-2);margin-bottom:22px}
+.byline{margin-top:28px;font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--on-dark-2)}
+.resource-intro{max-width:620px;margin-bottom:42px}
+.resource-intro h2,.resource-next h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.035em;line-height:1.16}
+.resource-intro p:last-child,.resource-next p:last-child{margin-top:16px;font-size:17px;line-height:1.7;color:var(--muted)}
+.resource-next{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:76px;padding-top:44px;border-top:1px solid var(--sand-7)}
+.resource-next > div{max-width:600px}
+.resource-next .btn{flex-shrink:0}
+.scope-note{font-size:14px;line-height:1.75;color:var(--muted);margin-bottom:32px}
+.toc{padding:26px 30px;margin-bottom:46px;border-radius:var(--r-md);background:var(--sand-3);box-shadow:inset 0 2px 7px rgba(var(--warm-sh),.08)}
+.toc h2{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.toc ol{margin-top:14px;padding-left:20px;line-height:1.9;font-size:15px}
+.toc a:hover,.term-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.prose [id],.glossary section{scroll-margin-top:110px}
+.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--sand-7);border-radius:var(--r-md)}
+.prose table{width:100%;min-width:580px;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.6}
+.prose caption{text-align:left;padding:18px 20px;background:var(--sand-3);font-size:13px;color:var(--muted)}
+.prose th,.prose td{padding:18px 20px;vertical-align:top;border-top:1px solid var(--sand-7)}
+.prose thead{background:var(--sand-3)}
+.prose tbody th{width:16%}
+.faq details{border-bottom:1px solid var(--sand-7);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:600;line-height:1.5}
+.faq details p{margin-top:14px}
+.sources{font-size:14px;overflow-wrap:anywhere}
+.related{margin-top:56px;padding:30px;border-radius:var(--r-md);background:var(--sand-3)}
+.related h2{font-size:23px;letter-spacing:-.02em;line-height:1.35}
+.related p:last-child{margin-top:12px;font-size:15px;line-height:1.7;color:var(--muted)}
+.related h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.term-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px}
+.term-nav a{padding:10px 14px;border:1px solid var(--sand-7);border-radius:var(--r-pill);font-size:13px;font-weight:600}
+.glossary section + section{margin-top:42px;padding-top:36px;border-top:1px solid var(--sand-7)}
+.glossary section h2{margin:0;font-size:25px}
+.glossary section p{margin-top:14px}
+.glossary .term-source{font-size:13px;color:var(--muted)}
 
 /* ===== 响应式 ===== */
 @media (max-width:900px){
@@ -129,6 +169,7 @@
   .bmast .bin{padding:130px 20px 72px}
   .bwrap,.post,.postend{padding-left:20px;padding-right:20px}
   .bbody{padding:64px 0 88px}
+  .resource-next{align-items:flex-start;flex-direction:column}
 }
 @media (max-width:640px){
   .bmast .bin{padding:112px 20px 60px}

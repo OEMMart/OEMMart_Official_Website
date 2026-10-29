@@ -1,36 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--
-  只收录新站的页面。main 分支里那批 Webflow 导出的旧页（blog.html / about-2.html /
-  support.html / 四篇旧文章）不属于这一版，不列进来。
-
-  发布第一篇文章时：
-    1. 取消下面 /blog/ 那一段的注释（同时删掉 blog/index.html 里的 noindex）
-    2. 照着模板段落给每篇文章加一条 <url>
-    3. lastmod 用文章实际发布/修改日期，别留旧值
--->
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://oemmart.com/</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-10-29</lastmod>
   </url>
-
-  <!--
   <url>
     <loc>https://oemmart.com/blog/</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-10-29</lastmod>
   </url>
-
   <url>
-    <loc>https://oemmart.com/blog/your-post-slug.html</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://oemmart.com/blog/rfi-rfq-rfp.html</loc>
+    <lastmod>2026-10-29</lastmod>
   </url>
-  -->
-
+  <url>
+    <loc>https://oemmart.com/glossary/</loc>
+    <lastmod>2026-10-29</lastmod>
+  </url>
 </urlset>

@@ -1,41 +1,18 @@
-# Blog 未完项
+# Blog / SEO 后续事项
 
-分支 `blog-section`。代码已就位，下面是**故意留空**和**还没做**的部分。
+本地测试版已更新，使用方法见 [SEO / GEO 本地测试说明](seo-geo-update-20261029.md)。
 
----
+- [x] 同步当前 main，保留免费试用入口与已移除的旧追踪脚本。
+- [x] 资源中心、附官方来源的 RFI/RFQ/RFP 指南、6 项术语页。
+- [x] 文章模板补目录、可见署名/日期、对照表、FAQ、来源与相关文章。
+- [x] 发布清单、sitemap 生成、SEO 检查、HTTP 部署检查和静态打包。
+- [x] 模板/404 保持 noindex；模板不进入部署包；本地预览禁止收录。
+- [ ] 用户亲自测试本地版本并审阅首批英文内容。
+- [ ] 正式域名实际部署后通过 HTTP 检查，修复首页兜底和真实 404。
+- [ ] 接 Google Search Console、提交 sitemap、观察收录与查询。
+- [ ] 在有证据和对外授权后补真实案例，继续扩展采购问题主题。
+- [ ] 公司的一句话官方简介仍待确认，未擅自补进 Organization。
+- [ ] 如需调整 AI 爬虫策略，分别确认搜索和训练用途；目前通用放行不变。
+- [ ] 旧 Webflow 页面、主站 Privacy/Terms 和 www 跳转另行核对。
 
-## 一、等人给内容（我不编，留空）
-
-- [ ] **公司一句话简介** → 填进 `index.html` 的 Organization schema（`description` 字段目前整个缺失）
-- [ ] **robots.txt 里 AI 爬虫放还是拦** → 等 Tom 定，`robots.txt` 底部注释着两种写法
-- [ ] **客户向文案过目**，以下四处是我起草的，未经确认：
-  - `blog/index.html` meta description 与刊头导语
-  - `blog/index.html` 空状态 "No posts yet…"
-  - `404.html` "This page is not here…"
-- [ ] **作者署名规范** → 文章署谁的名、带不带头衔（模板里是 `【作者姓名】`）
-- [ ] **封面图规范** → 尺寸建议 1200×630，但用什么图源没定
-
-## 二、发布第一篇时必做
-
-- [ ] 删掉 `blog/index.html` 的 `<meta name="robots" content="noindex, follow">`
-- [ ] 删掉 `blog/index.html` 的空状态区块，启用下方注释里的卡片
-- [ ] `sitemap.xml` 取消 `/blog/` 段注释，并为每篇文章加 `<url>`
-- [ ] 文章从 `blog/_template.html` 复制，替换全部 `【】`
-
-## 三、不在本仓库职责内（归负责上线的同事）
-
-- [ ] `404.html` 需要服务器指过来才生效（`error_page 404 /404.html`）
-- [ ] 兜底规则收窄 —— 现在任何不存在的路径都返回 200 + 首页
-- [ ] `www` → 非 `www` 的 301（现在两个都返回 200，靠 canonical 兜着）
-
-## 四、代码外的事
-
-- [ ] **接 Google Search Console** —— 不接的话本次所有 SEO 判断都无法验证
-- [ ] 提交 sitemap（前提是 `/sitemap.xml` 不再被兜底接管）
-
----
-
-## 顺带发现的既有问题（不属于本次改动）
-
-- 页尾 Privacy / Terms 两个链接是 `href="#"`，页面不存在
-- 首页 `landing.css` 与线上版本差 40+ 个版本，部署链路情况不明
+本地文件和检查通过不等于线上已修复，也不代表 SEO/GEO 效果已验证。

@@ -1,211 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- ===========================================================================
-     这个文件是什么，以及为什么留着它
-
-     它是模板，不是文章。存在的理由有三个，缺一条这套东西就会烂掉：
-
-     1. 一致性。每篇文章的 <head> 有十几个必填项（canonical、og、
-        article:published_time、Article JSON-LD……），漏一个不会报错，只会安静地
-        让这篇在搜索结果里少一块。靠记忆填必然漏，靠复制模板不会。
-
-     2. 排版实样。下面正文里那段样例不是废话，是每种元素的活体标本 ——
-        标题、列表、引用、图、代码、分隔线都在。写文章时照着替换，
-        不用去翻 CSS 猜有哪些能用。
-
-     3. 写法约束。正文前面那段 checklist 是有实证依据的（见那里的说明），
-        不是个人偏好。它写在这里，是为了让三个月后接手的人也能看到。
-
-     复制成 /blog/<slug>.html 之后：
-       1. 删掉下面这行 robots
-       2. 把所有 【】 标记的位置换成真内容（漏填会以【】原样显示在页面上，
-          这是故意的 —— 宁可难看也不要静默漏项）
-       3. 把这篇加进 /sitemap.xml 和 /blog/index.html 的列表
-
-     这个文件本身永远保持 noindex + 不进 sitemap。
-     =========================================================================== -->
-<meta name="robots" content="noindex, nofollow">
-
-<title>【文章标题】 | OEMMart</title>
-<meta name="description" content="【摘要，150–160 字符。搜索结果里显示的就是这段，写给人看，不是堆关键词。】">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>【Article title】 | OEMMart</title>
+<meta name="description" content="【A specific, accurate summary for the reader.】">
 <link rel="canonical" href="https://oemmart.com/blog/【slug】.html">
-
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://oemmart.com/blog/【slug】.html">
-<meta property="og:title" content="【文章标题】">
-<meta property="og:description" content="【摘要，同上】">
-<meta property="og:image" content="https://oemmart.com/images/【封面图，1200x630 最佳】">
-<meta property="article:published_time" content="【2026-09-01】">
-<meta property="article:author" content="【作者姓名】">
+<meta property="og:url" content="https://oemmart.com/blog/【slug】.html"><meta property="og:title" content="【Article title】 | OEMMart">
+<meta property="og:description" content="【A specific, accurate summary for the reader.】">
+<meta property="og:image" content="https://oemmart.com/images/screenshot-202025-08-27-20at-2011.48.41-e2-80-afam-p-1080.png"><meta property="og:image:alt" content="OEMMart demand intelligence product overview">
 <meta name="twitter:card" content="summary_large_image">
-
-<link href="/images/oemmart.ico" rel="shortcut icon">
-<link href="/images/oemmart.ico" rel="apple-touch-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta property="article:published_time" content="【YYYY-MM-DD】">
+<meta property="article:modified_time" content="【YYYY-MM-DD】">
+<link href="/images/oemmart.ico" rel="icon">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/landing.css?v=51">
-<link rel="stylesheet" href="/css/blog.css?v=1">
-
-<!-- 结构化数据：决定搜索结果里能不能带出作者、日期、封面图。每篇都要填。
-     publisher 用 @id 指回首页 index.html 里定义的那一个公司实体 —— 不要在这里
-     重复写一遍公司信息，否则两处会各自漂移，Google 也会当成两个不同的东西。 -->
-<script type="application/ld+json">
-{
+<link rel="stylesheet" href="/css/landing.css?v=52"><link rel="stylesheet" href="/css/blog.css?v=2">
+<script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "【文章标题】",
-  "description": "【摘要】",
-  "image": "https://oemmart.com/images/【封面图】",
-  "datePublished": "【2026-09-01】",
-  "dateModified": "【2026-09-01】",
-  "author": { "@type": "Person", "name": "【作者姓名】" },
-  "publisher": { "@id": "https://oemmart.com/#organization" },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://oemmart.com/blog/【slug】.html" }
-}
-</script>
-
-<script>
-  function initApollo() {
-    var n = Math.random().toString(36).substring(7),
-      o = document.createElement("script");
-    (o.src = "https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=" + n),
-      (o.async = !0), (o.defer = !0),
-      (o.onload = function () {
-        window.trackingFunctions.onLoad({ appId: "682f281424e6360015a48cfa" });
-      }),
-      document.head.appendChild(o);
-  }
-  initApollo();
-</script>
-<script src="https://datadoors.aws53.cloud/p/a2852d61-0844-4c0b-9b02-4a7fcfb1888c.js" async></script>
-</head>
-
-<body class="lit">
-
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://oemmart.com/#organization",
+      "name": "OEMMart Inc.",
+      "alternateName": "OEMMart",
+      "url": "https://oemmart.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://oemmart.com/images/oemmart-20logo-20no-20inc.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://oemmart.com/#website",
+      "url": "https://oemmart.com/",
+      "name": "OEMMart",
+      "publisher": {
+        "@id": "https://oemmart.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://oemmart.com/blog/【slug】.html#page",
+      "url": "https://oemmart.com/blog/【slug】.html",
+      "name": "【Article title】",
+      "description": "【A specific, accurate summary for the reader.】",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://oemmart.com/#website"
+      },
+      "headline": "【Article title】",
+      "image": "https://oemmart.com/images/screenshot-202025-08-27-20at-2011.48.41-e2-80-afam-p-1080.png",
+      "datePublished": "【YYYY-MM-DD】",
+      "dateModified": "【YYYY-MM-DD】",
+      "author": {
+        "@id": "https://oemmart.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://oemmart.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://oemmart.com/blog/【slug】.html"
+      },
+      "articleSection": "Procurement guides"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://oemmart.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Resources",
+          "item": "https://oemmart.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "【Article title】",
+          "item": "https://oemmart.com/blog/【slug】.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body class="lit">
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="nav">
   <a href="/"><img class="logoimg" src="/images/oemmart-20logo-20no-20inc.png" alt="OEMMart"></a>
-  <div class="links"><a href="/#product">Product</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
-  <a class="btn red" href="/#contact"><span>Book a demo</span><span class="ic">→</span></a>
+  <div class="links"><a href="/#product">Product</a><a href="/blog/">Resources</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+  <a class="btn red" href="https://signalforge.oemmart.com/register"><span>Start free trial</span><span class="ic">→</span></a>
   <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Menu"><span class="bars"><i></i><i></i><i></i></span></button>
 </nav>
-<div class="navmenu" id="navmenu"><a href="/#product">Product</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+<div class="navmenu" id="navmenu"><a href="/#product">Product</a><a href="/blog/">Resources</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
 
-<!-- ============ 文章刊头 ============ -->
-<header class="bmast art">
-  <div class="bin">
-    <a class="bcrumb" href="/blog/"><span class="ar">←</span><span>Blog</span></a>
-    <div class="bmeta" style="color:var(--on-dark-3);margin-bottom:20px">
-      <span class="bchip">【分类】</span>
-      <time datetime="【2026-09-01】">【September 1, 2026】</time>
-      <span class="dot"></span>
-      <span>【6】 min read</span>
-    </div>
-    <h1>【文章标题】</h1>
-  </div>
-</header>
 
-<!-- ============ 正文 ============ -->
-<main class="bbody">
-  <article class="post">
-
-  <!-- ===========================================================================
-       写之前先过一遍：六条硬要求
-
-       依据不是个人偏好。KDD 2024 的 GEO 论文（Aggarwal 等，arXiv:2311.09735）
-       实测了九种手法对生成式引擎可见度的影响，下面前三条是效果最大的三项。
-       注意该研究成文于 2023–24 年、主观指标由 GPT-3.5 评分，当方向用，别当公式。
-
-       1. 【必须】给出可被引用的东西 —— 具体数字、直接引述、或外链来源。
-          实测：加引述 +41%，加统计数字 +40%，标注来源 +30%。
-          一篇通篇是观点、没有一个可核实事实的文章，不会被任何引擎引用。
-
-       2. 【必须】开头 40–60 词直接回答标题提出的问题。
-          零点击是常态（2026 年约 68%）。默认读者不会点进来 —— 那就让被摘走的
-          那一段是你的话。别把结论埋在第五段。
-
-       3. 【必须】写清楚谁写的、凭什么。作者署名 + 一句资历。
-
-       4. 【禁止】关键词堆砌。同一份研究里它是唯一负效果的手法。
-
-       5. 优先用表格、对比、FAQ 结构。比较型查询（X vs Y）触发 AI 摘要的比例
-          高达 95.4% —— 这类结构最容易被整段摘走。
-
-       6. 选题往「信息型问题」走，不要写成产品页。AI 摘要在信息型查询上
-          触发率 36%，商业型只有 8%。博客的战场在前者。
-
-       还有一条不在 checklist 里但更重要的：本站所有内容不得出现材料中不存在的
-       自创事实 —— 数字、客户、竞对动向一律要有出处。宁可留空。
-       =========================================================================== -->
-
-    <p class="lead">【导语。一到两句，回答"为什么现在读这篇"。它比正文大一号，是标题之后第二个被看到的东西。】</p>
-
-    <div class="prose">
-
-      <!-- ↓↓↓ 下面是排版样例，写文章时整块替换。每种元素都在这儿了，照着用。 ↓↓↓ -->
-
-      <p>正文段落。这套排版的可读宽度锁在 760px，正文 17.5px / 行高 1.78 —— 长文阅读的舒适区间，
-        和首页那套 clamp 大标题是同一个字体家族，但节奏完全不同：首页是让人一眼被抓住，这里是让人读得下去。</p>
-
-      <p>行内可以有 <a href="/#product">链接</a>、<strong>加粗</strong>，以及 <code>行内代码</code>。
-        链接用品牌红加细下划线，hover 时下划线加深 —— 不靠变色，靠对比度。</p>
-
-      <h2>二级标题</h2>
-
-      <p>二级标题上方留 56px，下方只留 14px —— 间距靠得近的归为一组，这是把结构做进空白里，
-        而不是靠线和框把内容切开。</p>
-
-      <ul>
-        <li>列表项。项与项之间 9px，不至于散架。</li>
-        <li>项目符号是 sand-8，比正文淡，不抢视线。</li>
-        <li>需要有序列表就换成 <code>&lt;ol&gt;</code>，样式已经配好。</li>
-      </ul>
-
-      <h3>三级标题</h3>
-
-      <p>三级标题只在二级标题下面还要再分层时才用。两级足够绝大多数文章，
-        分到四级说明这篇该拆成两篇。</p>
-
-      <blockquote>
-        <p>引用用沉槽表达 —— 内阴影把这块压进纸面，而不是在左边立一根色条。
-          整站的层次都靠光影和下沉，不靠颜色套娃。</p>
-        <cite>—— 出处或说话的人</cite>
-      </blockquote>
-
-      <figure>
-        <img src="/images/ai-table.png" alt="【描述这张图里有什么，给读不到图的人看】">
-        <figcaption>图注。用 mono 字体，比正文小，和正文明确区分。alt 要写实，不要重复图注。</figcaption>
-      </figure>
-
-      <h2>代码块</h2>
-
-      <pre><code>curl -s https://oemmart.com/sitemap.xml | head -20</code></pre>
-
-      <hr>
-
-      <p>分隔线是一根 sand-5 发丝线，用在话题真正转折的地方。一篇文章里出现两次以上，
-        通常说明章节结构没理清。</p>
-
-      <!-- ↑↑↑ 排版样例到此为止 ↑↑↑ -->
-
-    </div>
-  </article>
-
-  <!-- ============ 文末 ============ -->
-  <div class="postend">
-    <div class="rule"></div>
-    <div class="row">
-      <a class="back" href="/blog/"><span class="ar">←</span><span>All posts</span></a>
-      <a class="btn red" href="/#contact"><span>Book a demo</span><span class="ic">→</span></a>
-    </div>
-  </div>
-</main>
-
-<!-- ============ 页尾 ============ -->
+<header class="bmast art"><div class="bin">
+    <a class="bcrumb" href="/blog/"><span aria-hidden="true">←</span> Resources</a>
+    <div class="bmeta"><span class="bchip">Procurement guides</span><span>By <a href="/#about" rel="author">OEMMart</a></span></div>
+    <h1>【Article title】</h1>
+    <p class="byline">Published <time datetime="【YYYY-MM-DD】">【YYYY-MM-DD】</time> · Updated <time datetime="【YYYY-MM-DD】">【YYYY-MM-DD】</time></p>
+  </div></header>
+<main class="bbody" id="main"><!-- Copy this file to /blog/<slug>.html. Keep noindex while drafting.
+Replace every 【】 placeholder. Use only verified facts and real sources.
+The lead should answer the headline; it is an editorial aid, not a citation formula.
+Add the page to seo-pages.json, add a real resource card, then run tools/seo.py sitemap and check.
+Remove noindex only when the article is ready for publication; never alter this template's noindex.
+Do not promise ranking or AI citation gains from schema, FAQ formatting or llms.txt. -->
+<article class="post"><p class="lead">【Answer the headline directly, then explain what the reader can do next.】</p>
+<p class="scope-note">【State the jurisdiction, evidence scope and review date where relevant.】</p>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#answer">The answer</a></li><li><a href="#comparison">Compare the options</a></li><li><a href="#questions">Common questions</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<div class="prose"><h2 id="answer">【Question or decision】</h2><p>【Evidence-backed explanation with an inline source link.】</p>
+<h2 id="comparison">【Comparison】</h2><div class="table-scroll" role="region" aria-label="Comparison" tabindex="0"><table><caption>【What this comparison covers】</caption><thead><tr><th scope="col">Option</th><th scope="col">Use</th></tr></thead><tbody><tr><th scope="row">【Option】</th><td>【Supported distinction】</td></tr></tbody></table></div>
+<h2 id="questions">Common questions</h2><div class="faq"><details><summary>【Real reader question】</summary><p>【Answer supported by the page’s sources.】</p></details></div>
+<h2 id="sources">Sources</h2><ol class="sources"><li><a href="【https://primary-source.example/】">【Primary source and relevant section】</a></li></ol></div>
+<aside class="related" aria-label="Related reading"><p class="kick">KEEP READING</p><h2><a href="/glossary/">Procurement glossary →</a></h2></aside></article></main>
 <footer class="site-footer">
   <div class="sf-in">
     <div class="sf-brand">
@@ -215,9 +130,9 @@
     <nav class="sf-col">
       <div class="sf-h">Explore</div>
       <a href="/#product">Product</a>
-      <a href="/blog/">Blog</a>
+      <a href="/blog/">Resources</a>
       <a href="/#about">About</a>
-      <a href="/#contact">Book a demo</a>
+      <a href="https://signalforge.oemmart.com/register">Start free trial</a>
     </nav>
     <div class="sf-col">
       <div class="sf-h">Contact</div>
@@ -230,19 +145,17 @@
         <a class="sf-ic" href="https://www.linkedin.com/company/oemmart" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
         </a>
-        <a class="sf-ic" href="#" aria-label="X (coming soon)">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
       </div>
-      <span class="sf-muted">More channels soon</span>
+
     </div>
   </div>
   <div class="sf-bottom">
     <span>© 2026 OEMMart Inc. All rights reserved.</span>
-    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+
   </div>
 </footer>
 
-<script src="/js/blog.js?v=1"></script>
-</body>
-</html>
+
+<script src="/js/blog.js?v=2"></script>
+<script src="/js/resource-analytics.js?v=1"></script>
+</body></html>

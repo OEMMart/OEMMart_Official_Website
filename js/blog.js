@@ -21,7 +21,10 @@
       if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) setOpen(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        navToggle.focus();
+      }
     });
   }
 
@@ -39,6 +42,7 @@
 
   // 进场
   if ('IntersectionObserver' in window) {
+    document.body.classList.add('b-reveal');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
