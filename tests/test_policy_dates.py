@@ -219,7 +219,7 @@ class PublishedPolicyHeadingTests(unittest.TestCase):
                                                      ROOT / 'tools/update-policy-dates.py')
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        for slug, expected_count in [('privacy', 17), ('terms-and-conditions', 16)]:
+        for slug, expected_count in [('privacy', 17), ('terms-and-conditions', 17)]:
             html = (ROOT / 'policies' / slug / 'index.html').read_text(encoding='utf-8')
             headings = list(re.finditer(r'<h2\b[^>]*>.*?</h2>', html, flags=re.DOTALL))
             self.assertEqual(len(headings), expected_count)
@@ -228,6 +228,20 @@ class PublishedPolicyHeadingTests(unittest.TestCase):
                 with self.subTest(policy=slug, heading=heading.group()):
                     changed = html[:heading.end() - 5] + ' revised' + html[heading.end() - 5:]
                     self.assertNotEqual(module.fingerprint(changed), original)
+
+    def test_connector_terms_reference_the_connector_section(self):
+        html = (ROOT / 'policies/terms-and-conditions/index.html').read_text(encoding='utf-8')
+        clause = re.search(r'<span class="clause-number">1\.4</span>.*?</p>', html, re.DOTALL)
+        self.assertIsNotNone(clause)
+        self.assertIn('together with Section 16.', clause.group())
+        section = re.search(r'<section[^>]*id="section-16".*?</section>', html, re.DOTALL)
+        self.assertIsNotNone(section)
+        self.assertIn('Connectors for Third-Party AI Assistants</h2>', section.group())
+        self.assertEqual(re.findall(r'<span class="clause-number">(.*?)</span>', section.group()),
+                         [f'16.{index}' for index in range(1, 9)])
+        acceptance = re.search(r'<section[^>]*id="section-17".*?</section>', html, re.DOTALL)
+        self.assertIsNotNone(acceptance)
+        self.assertIn('Acceptance</h2>', acceptance.group())
 
 
 if __name__ == '__main__':
