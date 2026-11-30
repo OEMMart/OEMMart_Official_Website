@@ -1,7 +1,10 @@
 # Policy pages
 
 The privacy policy and website terms use the shared OEMMart style in
-`css/policies.css`. Their body text comes from Tom's November 13, 2026 documents.
+`css/policies.css`. Their body text comes from Tom's November 29, 2026 documents,
+shared in Engineering-General on November 30. See
+[`policy-update-20261130.md`](policy-update-20261130.md) for the source changes
+and the documented section-reference correction.
 
 ## Last updated date
 
@@ -28,7 +31,8 @@ changing files. The script rejects shallow checkouts so a cosmetic commit
 cannot be mistaken for the first policy revision.
 
 Run `python -B -m unittest discover -s tests -v` for the Git-history regression
-checks, including all 33 current section headings, independent policy dates,
+checks, including all 34 current section headings, the connector section
+reference and numbering, independent policy dates,
 UTC+08:00 rollover, uncommitted edits, merge history, malformed date markers,
 multiline date markup, shallow checkouts, and cosmetic changes that preserve
 the content date. The read-only `Validate policy pages` PR workflow runs these
@@ -39,7 +43,7 @@ checks and verifies the publish-time date generation on Ubuntu.
 The opening uses the document's existing words in a single lead followed by
 supporting context. There is no introductory card or added overview heading.
 The Inter family stays consistent with the marketing site: a 20px/28px medium
-lead, 16px/26px regular text, and 14px/21px supporting note. On a phone, the lead
+lead and 16px/26px regular text. On a phone, the lead
 reduces to 18px. The article has a maximum measure of 70ch and a shared alignment
 for its introduction and numbered sections. Paragraphs use 14px space after;
 sections use a larger, consistent interval.
