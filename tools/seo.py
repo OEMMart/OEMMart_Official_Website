@@ -177,6 +177,10 @@ def validate(root, manifest, sitemap=True):
             relative = unquote(target.path).lstrip("/")
             relative += "index.html" if target.path.endswith("/") else ""
             file = local_file(root, relative)
+            # A slashless link to a directory page (e.g. /policies/privacy) is
+            # redirected to its index by the static host.
+            if file.is_dir() and (file / "index.html").is_file():
+                file = file / "index.html"
             if not file.is_file():
                 errors.append(name + ": missing local target " + ref)
             elif target.fragment and file.suffix == ".html":

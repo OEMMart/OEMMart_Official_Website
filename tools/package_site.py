@@ -29,7 +29,7 @@ def main():
             shutil.copy2(source, output / source.name)
     for name in ("robots.txt", "sitemap.xml"):
         shutil.copy2(ROOT / name, output / name)
-    for folder in ("css", "js", "images", "demo", "blog", "glossary"):
+    for folder in ("css", "js", "images", "demo", "blog", "glossary", "policies", "help"):
         shutil.copytree(ROOT / folder, output / folder, ignore=shutil.ignore_patterns("_*", ".*", "__pycache__"))
     print("Static artifact: " + str(output))
     return 0
