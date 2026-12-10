@@ -57,6 +57,9 @@ if __name__ == "__main__":
     Preview.javascript = not args.no_javascript
     server = ThreadingHTTPServer(("127.0.0.1", args.port), partial(Preview, directory=str(ROOT)))
     print(f"Local: http://127.0.0.1:{args.port}/blog/", flush=True)
+    # Unreviewed previews from tools/render_article.py --draft (git-ignored, never packaged).
+    for draft in sorted((ROOT / "_drafts" / "blog").glob("*.html")):
+        print(f"Draft: http://127.0.0.1:{args.port}/_drafts/blog/{draft.name}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

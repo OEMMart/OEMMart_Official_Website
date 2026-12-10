@@ -2,7 +2,7 @@ name: Check website SEO
 on:
   pull_request:
   push:
-    branches: [main, blog-section]
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -10,8 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # tests/test_policy_dates.py needs full Git history.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # The production host mirrors the repository, so a committed draft would go live.
+      - name: Refuse committed draft previews
+        run: test -z "$(git ls-files _drafts)" || { echo "_drafts/ must never be committed"; exit 1; }
+      - run: python -B -m unittest discover -s tests -v
       - run: python tools/seo.py check
       - run: python tools/package_site.py

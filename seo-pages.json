@@ -3,8 +3,21 @@
   "pages": [
     {"path": "/", "file": "index.html", "lastmod": "2026-10-29", "kind": "home"},
     {"path": "/blog/", "file": "blog/index.html", "lastmod": "2026-10-29", "kind": "collection"},
-    {"path": "/blog/rfi-rfq-rfp.html", "file": "blog/rfi-rfq-rfp.html", "lastmod": "2026-10-29", "kind": "article"},
+    {"path": "/blog/rfi-rfq-rfp.html", "file": "blog/rfi-rfq-rfp.html", "lastmod": "2026-12-08", "kind": "article"},
     {"path": "/glossary/", "file": "glossary/index.html", "lastmod": "2026-10-29", "kind": "glossary"}
   ],
-  "excluded": ["blog/_template.html", "404.html"]
+  "excluded": ["blog/_template.html", "404.html"],
+  "unlisted": [
+    "about-2.html",
+    "blog.html",
+    "contact.html",
+    "support.html",
+    "how-ai-transforms-bid-analysis.html",
+    "improving-after-sales-support.html",
+    "integrating-ai-into-workflows.html",
+    "oem-trends-to-watch.html",
+    "demo/",
+    "help/",
+    "policies/"
+  ]
 }

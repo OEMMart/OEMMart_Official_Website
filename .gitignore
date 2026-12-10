@@ -2,3 +2,6 @@ _qa-theatre.html
 _site/
 __pycache__/
 *.pyc
+
+# Local article previews from tools/render_article.py --draft; never commit.
+_drafts/
